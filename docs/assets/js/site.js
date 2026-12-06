@@ -4,7 +4,7 @@
 
   /* Formulieren gaan via FormSubmit (formsubmit.co) als e-mail naar info@vertrouwthuis.nl.
      Leeg = nog niet gekoppeld; de site laat dan een nette melding zien. */
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/info@vertrouwthuis.nl";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/77690d801c09e13a3a0f782c288cf89f"; // code van FormSubmit voor info@vertrouwthuis.nl
   var PHONE = "0182 239 399";
 
   var root = document.documentElement;
