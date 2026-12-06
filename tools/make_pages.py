@@ -64,7 +64,7 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261206c">
+<link rel="stylesheet" href="assets/css/site.css?v=20261206d">
 {extra}</head>
 <body>
 """
@@ -150,7 +150,7 @@ def footer(message_href="contact.html#formulier"):
   <a class="btn btn--soft" href="{message_href}">{icon("chat")}Contact</a>
 </nav>
 
-<script src="assets/js/site.js?v=20261206c"></script>
+<script src="assets/js/site.js?v=20261206d"></script>
 </body>
 </html>
 """

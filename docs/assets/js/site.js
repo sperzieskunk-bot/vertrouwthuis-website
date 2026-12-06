@@ -75,6 +75,7 @@
       var label = button.textContent;
       button.disabled = true;
       button.textContent = "Bezig met versturen…";
+      show("info", "Uw bericht wordt verstuurd. Dit kan soms een halve minuut duren, sluit deze pagina nog niet.");
 
       fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
