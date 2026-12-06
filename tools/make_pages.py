@@ -57,7 +57,7 @@ def head(title, desc, path, extra=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{BASE}/assets/img/og-image.jpg">
-<meta name="theme-color" content="#fffbf8">
+<meta name="theme-color" content="#f5ece2">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -196,8 +196,7 @@ CTA = f"""
   </section>
 """
 
-PARTNER_LOGOS = """<ul class="plain logos logos--3" role="list">
-          <li><img src="assets/img/partner-kiwa.webp" width="480" height="181" alt="Kiwa" loading="lazy"></li>
+PARTNER_LOGOS = """<ul class="plain logos logos--2" role="list">
           <li><img src="assets/img/partner-wtza.webp" width="402" height="238" alt="WTZa erkend" loading="lazy"></li>
           <li><img src="assets/img/partner-zorgdomein.webp" width="480" height="141" alt="ZorgDomein" loading="lazy"></li>
         </ul>"""
@@ -324,7 +323,7 @@ HOME = head(
       <ul class="plain assure" role="list">
         <li><span class="dot">{icon("home-heart")}</span><span><strong>Zorg in uw eigen huis</strong><span>Verzorging, verpleging, begeleiding en huishoudelijke hulp.</span></span></li>
         <li><span class="dot">{icon("shield")}</span><span><strong>Geen onverwachte kosten</strong><span>U betaalt nooit meer dan uw zorgverzekering vergoedt.</span></span></li>
-        <li><span class="dot">{icon("award")}</span><span><strong>Erkend en gecertificeerd</strong><span>Partner van en erkend door Kiwa, WTZa en ZorgDomein.</span></span></li>
+        <li><span class="dot">{icon("award")}</span><span><strong>Erkend en aangesloten</strong><span>Erkend door de WTZa en aangesloten bij ZorgDomein.</span></span></li>
       </ul>
     </div>
   </section>
@@ -508,7 +507,7 @@ DIENSTEN = head(
 # ================================================================ Over ons
 OVER = head(
     "Over ons | VertrouwThuis",
-    "De missie en visie van VertrouwThuis: zorg die draait om aandacht, respect en vertrouwen. Partner van en erkend door Kiwa, WTZa en ZorgDomein.",
+    "De missie en visie van VertrouwThuis: zorg die draait om aandacht, respect en vertrouwen. Erkend door de WTZa en aangesloten bij ZorgDomein.",
     "about",
 ) + header("about.html") + f"""
   <section class="hero hero--page hero--warm">
@@ -559,7 +558,7 @@ OVER = head(
       <div class="section-head">
         {eyebrow("Kwaliteit")}
         <h2 id="partners-titel">Partner van en erkend door</h2>
-        <p>Wij hechten veel waarde aan kwaliteit, betrouwbaarheid en goede samenwerking. Daarom zijn wij aangesloten bij erkende organisaties en hebben wij belangrijke certificeringen. Zo weet u zeker dat onze zorg voldoet aan strenge eisen en richtlijnen.</p>
+        <p>Wij hechten veel waarde aan kwaliteit, betrouwbaarheid en goede samenwerking. Daarom zijn wij erkend door de WTZa en aangesloten bij ZorgDomein. Zo weet u zeker dat onze zorg voldoet aan de eisen en richtlijnen die daarbij horen.</p>
       </div>
       {PARTNER_LOGOS}
     </div>
