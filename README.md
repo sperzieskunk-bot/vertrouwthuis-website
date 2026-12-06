@@ -8,4 +8,4 @@ De website van [vertrouwthuis.nl](https://vertrouwthuis.nl): thuiszorg vanuit Go
 
 De mail van vertrouwthuis.nl blijft bij Hostnet. Bij Hostnet wijzen alleen de A- en AAAA-records van `vertrouwthuis.nl` en `www` naar GitHub Pages.
 
-Formulieren: vul het adres in bovenaan `docs/assets/js/site.js` (`FORM_ENDPOINT`) om ze te koppelen.
+Formulieren: vul het adres in bovenaan `docs/assets/js/site.js` (`FORM_ENDPOINT`). Ze gaan via FormSubmit naar info@vertrouwthuis.nl.

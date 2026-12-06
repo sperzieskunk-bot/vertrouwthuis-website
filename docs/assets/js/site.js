@@ -2,10 +2,9 @@
 (function () {
   "use strict";
 
-  /* Formulieren: adres waar de formulieren naartoe gaan.
+  /* Formulieren gaan via FormSubmit (formsubmit.co) als e-mail naar info@vertrouwthuis.nl.
      Leeg = nog niet gekoppeld; de site laat dan een nette melding zien. */
-  var FORM_ENDPOINT = "";
-  var FORM_ACCESS_KEY = "";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/info@vertrouwthuis.nl";
   var PHONE = "0182 239 399";
 
   var root = document.documentElement;
@@ -67,16 +66,19 @@
 
       var data = new FormData(form);
       data.delete("website");
-      if (FORM_ACCESS_KEY) data.append("access_key", FORM_ACCESS_KEY);
-      data.append("subject", "Website: " + form.dataset.form);
-      data.append("from_name", "Website VertrouwThuis");
+      data.append("_subject", "Website: " + form.dataset.form);
+      data.append("_template", "table");
+      data.append("_captcha", "false");
+      data.append("Formulier", form.dataset.form);
+      data.append("Pagina", location.href);
 
       var label = button.textContent;
       button.disabled = true;
       button.textContent = "Bezig met versturen…";
 
       fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (res) { if (!res || String(res.success) !== "true") throw new Error((res && res.message) || "niet verstuurd"); })
         .then(function () {
           form.reset();
           show("ok", "Bedankt! Uw bericht is verstuurd. We nemen zo snel mogelijk contact met u op.");
