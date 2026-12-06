@@ -2,9 +2,11 @@
 (function () {
   "use strict";
 
-  /* Formulieren gaan via FormSubmit (formsubmit.co) als e-mail naar info@vertrouwthuis.nl.
+  /* Formulieren gaan via Web3Forms (web3forms.com) als e-mail naar info@vertrouwthuis.nl.
+     De sleutel is openbaar bedoeld; de ontvanger stel je in op app.web3forms.com.
      Leeg = nog niet gekoppeld; de site laat dan een nette melding zien. */
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/77690d801c09e13a3a0f782c288cf89f"; // code van FormSubmit voor info@vertrouwthuis.nl
+  var FORM_ENDPOINT = "https://api.web3forms.com/submit";
+  var FORM_ACCESS_KEY = "28cc533a-8692-4961-b184-d9a8193ba7d6";
   var PHONE = "0182 239 399";
 
   var root = document.documentElement;
@@ -66,16 +68,16 @@
 
       var data = new FormData(form);
       data.delete("website");
-      data.append("_subject", "Website: " + form.dataset.form);
-      data.append("_template", "table");
-      data.append("_captcha", "false");
+      data.append("access_key", FORM_ACCESS_KEY);
+      data.append("subject", "Website: " + form.dataset.form);
+      data.append("from_name", "Website VertrouwThuis");
       data.append("Formulier", form.dataset.form);
       data.append("Pagina", location.href);
 
       var label = button.textContent;
       button.disabled = true;
       button.textContent = "Bezig met versturen…";
-      show("info", "Uw bericht wordt verstuurd. Dit kan soms een halve minuut duren, sluit deze pagina nog niet.");
+      show("info", "Uw bericht wordt verstuurd…");
 
       fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
