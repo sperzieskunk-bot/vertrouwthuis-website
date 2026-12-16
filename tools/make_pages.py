@@ -15,6 +15,7 @@ MAPS = "https://www.google.com/maps/search/?api=1&amp;query=VertrouwThuis%2C%20G
 NAV = [
     ("index.html", "Home"),
     ("diensten.html", "Onze zorg"),
+    ("ambulante-begeleiding.html", "Ambulante begeleiding"),
     ("about.html", "Over ons"),
     ("contact.html", "Contact"),
     ("mijnvertrouwthuis.html", "MijnVertrouwThuis"),
@@ -64,7 +65,7 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261206e">
+<link rel="stylesheet" href="assets/css/site.css?v=20261216a">
 {extra}</head>
 <body>
 """
@@ -109,7 +110,7 @@ def footer(message_href="contact.html#formulier"):
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="index.html"><img src="assets/img/logo.webp" width="640" height="400" alt="VertrouwThuis" loading="lazy"></a>
-        <p>Zorg en vertrouwen, bij u thuis. Persoonlijke thuiszorg vanuit Gouda.</p>
+        <p>Zorg en vertrouwen, bij u thuis. Thuiszorg en ambulante begeleiding vanuit Gouda.</p>
       </div>
       <div>
         <h2>Contact</h2>
@@ -130,6 +131,7 @@ def footer(message_href="contact.html#formulier"):
         <h2>Menu</h2>
         <ul class="footer-list">
           <li><a href="diensten.html">Onze zorg</a></li>
+          <li><a href="ambulante-begeleiding.html">Ambulante begeleiding</a></li>
           <li><a href="diensten.html#vergoeding">Vergoeding</a></li>
           <li><a href="about.html">Over ons</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -150,15 +152,17 @@ def footer(message_href="contact.html#formulier"):
   <a class="btn btn--soft" href="{message_href}">{icon("chat")}Contact</a>
 </nav>
 
-<script src="assets/js/site.js?v=20261206e"></script>
+<script src="assets/js/site.js?v=20261216a"></script>
 </body>
 </html>
 """
 
 
-def form_tail(prefix, button):
+def form_tail(prefix, button, informal=False):
+    note = ("We gebruiken je gegevens alleen om op je aanmelding of vraag te reageren." if informal
+            else "We gebruiken uw gegevens alleen om op uw bericht te reageren.")
     return f"""<div class="hp" aria-hidden="true"><label for="{prefix}-website">Laat dit veld leeg</label><input id="{prefix}-website" name="website" tabindex="-1" autocomplete="off"></div>
-            <p class="form-note">We gebruiken uw gegevens alleen om op uw bericht te reageren. Lees onze <a href="assets/docs/privacyverklaring.pdf">privacyverklaring</a>.</p>
+            <p class="form-note">{note} Lees onze <a href="assets/docs/privacyverklaring.pdf">privacyverklaring</a>.</p>
             <p class="form-status" role="status" hidden></p>
             <div><button class="btn btn--primary" type="submit">{button}</button></div>"""
 
@@ -215,7 +219,7 @@ JSONLD = f"""<script type="application/ld+json">
   "@type": "MedicalBusiness",
   "name": "VertrouwThuis",
   "slogan": "Zorg en vertrouwen, bij u thuis",
-  "description": "Thuiszorg: persoonlijke verzorging, verpleging, begeleiding en huishoudelijke hulp.",
+  "description": "Thuiszorg en ambulante begeleiding: persoonlijke verzorging, verpleging, begeleiding, huishoudelijke hulp en begeleiding bij verslaving.",
   "url": "{BASE}/",
   "logo": "{BASE}/assets/img/logo.webp",
   "image": "{BASE}/assets/img/og-image.jpg",
@@ -247,6 +251,7 @@ SERVICES = [
         "intro": "Begeleiding helpt u bij het organiseren van uw dagelijks leven. Bijvoorbeeld als structuur, plannen of contact met anderen lastig is geworden, of als u moet leren omgaan met een ziekte of beperking.",
         "list": ["Structuur in uw dag", "Plannen van activiteiten en afspraken", "Sociale contacten", "Omgaan met een ziekte of beperking"],
         "outro": "Samen kijken we wat u nodig heeft. Zo blijft u zo zelfstandig mogelijk en houdt u zelf de regie over uw leven.",
+        "more": 'Begeleiding nodig bij verslaving of mentale problemen? Lees meer over <a href="ambulante-begeleiding.html">ambulante begeleiding</a>.',
     },
     {
         "id": "huishoudelijke-hulp", "icon": "huishouden", "title": "Huishoudelijke hulp",
@@ -338,6 +343,14 @@ HOME = head(
       <div class="services">
 {service_cards}
       </div>
+      <article class="feature-card">
+        <div class="stack">
+          {eyebrow("Ambulante begeleiding")}
+          <h3>Je hoeft het niet <em>alleen</em> te doen</h3>
+          <p>Begeleiding bij verslaving, mentale struggles of het weer op de rit krijgen van je dagelijkse leven. Met begeleiders die je echt begrijpen.</p>
+        </div>
+        <a class="btn btn--light" href="ambulante-begeleiding.html">Lees meer {icon("arrow")}</a>
+      </article>
     </div>
   </section>
 
@@ -438,7 +451,7 @@ service_blocks = "\n".join(
         <div class="service-block__head"><span class="ico">{icon(s["icon"])}</span><h2>{s["title"]}</h2></div>
         <div class="service-block__body">
           <p>{s["intro"]}</p>
-          <p>{s["outro"]}</p>
+          <p>{s["outro"]}</p>{f'{chr(10)}          <p class="note-link">{s["more"]}</p>' if s.get("more") else ""}
         </div>
         <div class="stack">
           <p class="checks-title">Waar wij u bij helpen</p>
@@ -707,6 +720,192 @@ MIJN = head(
   </section>
 """ + CTA + footer()
 
+# ================================================================ Ambulante begeleiding
+# Deze pagina spreekt de lezer aan met "je": ze is vooral bedoeld voor jongeren.
+AB_QUESTIONS = [
+    "Ben je de weg kwijt en weet je niet meer welke kant je op moet?",
+    "Weet je niet meer hoe je je dagelijkse leven op gang krijgt?",
+    "Zit je in een put en zie je het einde van de tunnel niet meer?",
+    "Hebben blowen, alcohol of een andere verslaving invloed op je dagelijkse leven?",
+]
+AB_HELP = [
+    "Grip krijgen op blowen, alcohol of een andere verslaving",
+    "Omgaan met mentale struggles, zoals stress en somberheid",
+    "Structuur en ritme in je dag",
+    "Afspraken, plannen en je dagelijkse leven weer op de rit",
+    "Hulp bij een Wlz-aanvraag en langdurige begeleiding",
+    "Hulp bij het vinden van een budgetbeheerder",
+]
+AB_STEPS = """<ol class="steps" role="list">
+        <li class="step">
+          <span class="step__num">1</span>
+          <div>
+            <h3>Aanmelden</h3>
+            <p>Meld je aan via het formulier of bel ons. Ook je huisarts of een andere hulpverlener kan je bij ons aanmelden.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num">2</span>
+          <div>
+            <h3>Kennismaken</h3>
+            <p>We maken een afspraak en leren je kennen. Samen bespreken we wat er speelt en wat je nodig hebt.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="step__num">3</span>
+          <div>
+            <h3>Aan de slag</h3>
+            <p>We maken samen een plan dat bij jou past en starten met de begeleiding, in jouw tempo.</p>
+          </div>
+        </li>
+      </ol>"""
+
+AMBULANT = head(
+    "Ambulante begeleiding | VertrouwThuis",
+    "Ambulante begeleiding bij verslaving, blowen, alcohol en mentale struggles. Met ervaren begeleiders, hulp bij een Wlz-aanvraag en bij het vinden van een budgetbeheerder.",
+    "ambulante-begeleiding",
+) + header("ambulante-begeleiding.html") + f"""
+  <section class="hero hero--page hero--warm">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div class="hero__text">
+          {eyebrow("Ambulante begeleiding")}
+          <h1>Je hoeft het niet <em>alleen</em> te doen</h1>
+          <p class="lead">Er is altijd een weg vooruit. Of het nu gaat om verslaving, mentale struggles of het weer op de rit krijgen van je dagelijkse leven: samen kijken we wat je nodig hebt.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#aanmelden">Meld je aan {icon("arrow")}</a>
+            <a class="btn btn--soft" href="tel:{TEL}">{icon("phone")}Bel {TEL_DISPLAY}</a>
+          </div>
+        </div>
+        {house("hero-ambulant.webp", 580, 720, "Een jonge vrouw zit somber aan tafel met een joint in haar hand en een fles bier naast zich", "house--tall house--draw", eager=True)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="herken-titel">
+    <div class="wrap">
+      <div class="section-head">
+        {eyebrow("Herken je dit?")}
+        <h2 id="herken-titel">Soms zie je even <em>geen uitweg</em> meer</h2>
+      </div>
+      <ul class="plain q-cards" role="list">
+{chr(10).join(f'        <li class="q-card">{icon("roof")}<p>{q}</p></li>' for q in AB_QUESTIONS)}
+      </ul>
+      <div class="q-answer">
+        <p class="lead">Meld je dan aan voor ambulante begeleiding. We helpen je stap voor stap weer op weg.</p>
+        <a class="btn btn--primary" href="#aanmelden">Meld je aan {icon("arrow")}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--sage" aria-labelledby="wie-titel">
+    <div class="wrap">
+      <div class="section-head">
+        {eyebrow("Wie je helpen")}
+        <h2 id="wie-titel">Begeleiders die je <em>echt</em> begrijpen</h2>
+      </div>
+      <div class="info-cards">
+        <article class="info-card">
+          <span class="dot">{icon("award")}</span>
+          <h3>Ervaring met verslaving</h3>
+          <p>We werken met zorgprofessionals die veel ervaring hebben met verslavingen. Zij hebben cliënten geholpen om van hun verslaving af te komen.</p>
+        </article>
+        <article class="info-card">
+          <span class="dot">{icon("chat")}</span>
+          <h3>Ze weten hoe het voelt</h3>
+          <p>Ook hebben we begeleiders die zelf in een soortgelijke situatie hebben gezeten. Zij begrijpen je echt.</p>
+        </article>
+        <article class="info-card">
+          <span class="dot">{icon("home-heart")}</span>
+          <h3>In je eigen omgeving</h3>
+          <p>Bij ambulante begeleiding komen we naar je toe, thuis of in je eigen omgeving. Zo werk je aan je doelen in je eigen leven.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="hulp-titel">
+    <div class="wrap">
+      <div class="service-block service-block--solo">
+        <div class="stack measure">
+          {eyebrow("Onze begeleiding")}
+          <h2 id="hulp-titel">Begeleiding die bij <em>jou</em> past</h2>
+          <p>Samen kijken we wat je nodig hebt en wat je zelf wilt bereiken. We maken een plan dat bij je past en gaan in jouw tempo aan de slag.</p>
+          <p>Heb je langere tijd begeleiding nodig? Dan blijven we naast je staan, ook voor de lange termijn.</p>
+        </div>
+        <div class="stack">
+          <p class="checks-title">Waar we je bij helpen</p>
+          <ul class="checks" role="list">
+            {"".join(f"<li>{icon('check')}<span>{item}</span></li>" for item in AB_HELP)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--blush" aria-label="Wlz-aanvraag en budgetbeheer">
+    <div class="wrap">
+      <div class="info-cards info-cards--2">
+        <article class="info-card info-card--big" id="wlz">
+          {eyebrow("Wet langdurige zorg")}
+          <h2>Langdurige begeleiding via de Wlz</h2>
+          <p>Heb je langdurig begeleiding nodig? Dan helpen we je bij het aanvragen van zorg vanuit de Wet langdurige zorg (Wlz). De aanvraag gaat via het CIZ. Wij ondersteunen je tijdens de hele aanvraag, zodat je er niet alleen voor staat.</p>
+          <p>Daarna kunnen we je langdurig blijven begeleiden.</p>
+        </article>
+        <article class="info-card info-card--big" id="budgetbeheer">
+          {eyebrow("Financiën")}
+          <h2>Ook financieel weer vooruit</h2>
+          <p>Geldzorgen maken alles zwaarder. Waar nodig helpen we je bij het zoeken naar een budgetbeheerder. Daar hebben we ervaring mee.</p>
+          <p>Zo houd je overzicht en boek je ook financieel weer vooruitgang.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--sage" aria-labelledby="start-titel">
+    <div class="wrap">
+      <div class="section-head">
+        {eyebrow("Zo start je")}
+        <h2 id="start-titel">In 3 stappen naar <em>begeleiding</em></h2>
+      </div>
+      {AB_STEPS}
+    </div>
+  </section>
+
+  <section class="band" id="aanmelden" aria-labelledby="aanmelden-titel">
+    <div class="wrap split split--top">
+      <div class="stack measure">
+        {eyebrow("Aanmelden")}
+        <h2 id="aanmelden-titel">Meld je aan of stel je <em>vraag</em></h2>
+        <p class="lead">Laat je naam en telefoonnummer achter. We nemen zo snel mogelijk contact met je op. Liever eerst even bellen? Dat kan natuurlijk ook.</p>
+        {contact_options(route=False)}
+        <aside class="urgent" aria-label="Direct hulp nodig">
+          {icon("alert")}
+          <p><strong>Direct hulp nodig?</strong> Bel bij acuut gevaar 112. Denk je aan zelfmoord? Bel gratis en anoniem 113, dag en nacht, of chat via <a href="https://www.113.nl" rel="noopener">113.nl</a>.</p>
+        </aside>
+      </div>
+      <div class="form-card">
+        <form class="form" data-form="Aanmelding ambulante begeleiding" data-tone="je" novalidate>
+          <div class="field"><label for="a-voor">Voor wie is de aanmelding?</label>
+            <select id="a-voor" name="aanmelding_voor" required>
+              <option value="">Maak een keuze</option>
+              <option>Voor mezelf</option>
+              <option>Voor iemand anders</option>
+            </select>
+          </div>
+          <div class="field"><label for="a-naam">Je naam</label><input id="a-naam" name="naam" autocomplete="name" required></div>
+          <div class="row-2">
+            <div class="field"><label for="a-tel">Telefoonnummer</label><input id="a-tel" name="telefoon" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="a-mail">E-mailadres <span class="opt">(optioneel)</span></label><input id="a-mail" name="email" type="email" inputmode="email" autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="a-vraag">Waar kunnen we je mee helpen? <span class="opt">(optioneel)</span></label><textarea id="a-vraag" name="vraag"></textarea></div>
+          {form_tail("a", "Verstuur aanmelding", informal=True)}
+        </form>
+      </div>
+    </div>
+  </section>
+""" + footer("#aanmelden")
+
 # ================================================================ 404
 NOTFOUND = head(
     "Pagina niet gevonden | VertrouwThuis",
@@ -737,6 +936,7 @@ NOTFOUND = head(
 for name, html in {
     "index.html": HOME,
     "diensten.html": DIENSTEN,
+    "ambulante-begeleiding.html": AMBULANT,
     "about.html": OVER,
     "contact.html": CONTACT,
     "mijnvertrouwthuis.html": MIJN,
@@ -745,7 +945,7 @@ for name, html in {
     (SITE / name).write_text(html, encoding="utf-8")
 
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
-urls = ["", "diensten", "about", "contact", "mijnvertrouwthuis"]
+urls = ["", "diensten", "ambulante-begeleiding", "about", "contact", "mijnvertrouwthuis"]
 (SITE / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{BASE}/{u}</loc></url>\n" for u in urls)

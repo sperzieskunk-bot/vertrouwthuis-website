@@ -77,14 +77,16 @@
       var label = button.textContent;
       button.disabled = true;
       button.textContent = "Bezig met versturen…";
-      show("info", "Uw bericht wordt verstuurd…");
+      var je = form.dataset.tone === "je"; // informele aanspreekvorm (ambulante begeleiding)
+      show("info", je ? "Je bericht wordt verstuurd…" : "Uw bericht wordt verstuurd…");
 
       fetch(FORM_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } })
         .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
         .then(function (res) { if (!res || String(res.success) !== "true") throw new Error((res && res.message) || "niet verstuurd"); })
         .then(function () {
           form.reset();
-          show("ok", "Bedankt! Uw bericht is verstuurd. We nemen zo snel mogelijk contact met u op.");
+          show("ok", je ? "Bedankt! Je bericht is verstuurd. We nemen zo snel mogelijk contact met je op."
+                        : "Bedankt! Uw bericht is verstuurd. We nemen zo snel mogelijk contact met u op.");
         })
         .catch(function () {
           show("error", "Het versturen is niet gelukt. Probeer het later nog eens of bel ons op " + PHONE + ".");
