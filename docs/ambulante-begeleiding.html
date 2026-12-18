@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261216a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261218a">
 </head>
 <body>
 <a class="skip" href="#inhoud">Naar de inhoud</a>
@@ -52,60 +52,66 @@
 </header>
 <main id="inhoud">
 
-  <section class="hero hero--page hero--warm">
-    <div class="wrap">
-      <div class="hero__grid">
-        <div class="hero__text">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg>Ambulante begeleiding</p>
-          <h1>Je hoeft het niet <em>alleen</em> te doen</h1>
-          <p class="lead">Er is altijd een weg vooruit. Of het nu gaat om verslaving, mentale struggles of het weer op de rit krijgen van je dagelijkse leven: samen kijken we wat je nodig hebt.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#aanmelden">Meld je aan <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow"></use></svg></a>
-            <a class="btn btn--soft" href="tel:+31182239399"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"></use></svg>Bel 0182 239 399</a>
+  <section class="ab-hero" aria-labelledby="ab-titel">
+    <div class="ab-hero__media">
+      <img src="assets/img/hero-ambulant.webp" width="580" height="720" alt="Een jonge vrouw zit somber aan tafel met een joint in haar hand en een fles bier naast zich" fetchpriority="high">
+    </div>
+    <div class="wrap ab-hero__inner">
+      <div class="ab-hero__text">
+        <p class="eyebrow">Ambulante begeleiding</p>
+        <h1 id="ab-titel">Je hoeft het niet <em>alleen</em> te doen.</h1>
+        <p class="ab-hero__sub">Er is altijd een <span class="swoosh">weg vooruit<svg class="swoosh__line" viewBox="0 0 220 14" aria-hidden="true"><path pathLength="1" d="M3 10c48-6 112-9 214-5"/></svg></span>.</p>
+        <div class="ab-hero__card">
+          <span class="dot"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chat"></use></svg></span>
+          <div>
+            <p class="ab-hero__card-title">Samen kijken we wat je nodig hebt</p>
+            <p>Of het nu gaat om verslaving, mentale struggles of het weer op de rit krijgen van je dagelijkse leven.</p>
           </div>
         </div>
-        <div class="house house--tall house--draw"><svg class="house__roof" viewBox="0 0 200 56" aria-hidden="true"><path pathLength="1" d="M2 54 100 3l98 51M146 26.9V13h12v20.2"/></svg><div class="house__img"><img src="assets/img/hero-ambulant.webp" width="580" height="720" alt="Een jonge vrouw zit somber aan tafel met een joint in haar hand en een fles bier naast zich" fetchpriority="high"></div></div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#aanmelden">Meld je aan <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow"></use></svg></a>
+          <a class="btn btn--outline-light" href="tel:+31182239399"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-phone"></use></svg>Bel 0182 239 399</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="band" aria-labelledby="herken-titel">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg>Herken je dit?</p>
+    <div class="wrap ab-recognize">
+      <div class="ab-recognize__head stack">
+        <p class="eyebrow">Herken je dit?</p>
         <h2 id="herken-titel">Soms zie je even <em>geen uitweg</em> meer</h2>
+        <p class="lead">Hulp vragen is lastig. Maar je hoeft het niet in je eentje op te lossen. Meld je aan voor ambulante begeleiding en we helpen je stap voor stap weer op weg.</p>
+        <p><a class="btn btn--primary" href="#aanmelden">Meld je aan <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow"></use></svg></a></p>
       </div>
-      <ul class="plain q-cards" role="list">
-        <li class="q-card"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg><p>Ben je de weg kwijt en weet je niet meer welke kant je op moet?</p></li>
-        <li class="q-card"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg><p>Weet je niet meer hoe je je dagelijkse leven op gang krijgt?</p></li>
-        <li class="q-card"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg><p>Zit je in een put en zie je het einde van de tunnel niet meer?</p></li>
-        <li class="q-card"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg><p>Hebben blowen, alcohol of een andere verslaving invloed op je dagelijkse leven?</p></li>
-      </ul>
-      <div class="q-answer">
-        <p class="lead">Meld je dan aan voor ambulante begeleiding. We helpen je stap voor stap weer op weg.</p>
-        <a class="btn btn--primary" href="#aanmelden">Meld je aan <svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-arrow"></use></svg></a>
-      </div>
+      <ol class="ab-questions" role="list">
+        <li><span class="ab-questions__num">01</span><p>Ben je de weg kwijt en weet je niet meer welke kant je op moet?</p></li>
+        <li><span class="ab-questions__num">02</span><p>Weet je niet meer hoe je je dagelijkse leven op gang krijgt?</p></li>
+        <li><span class="ab-questions__num">03</span><p>Zit je in een put en zie je het einde van de tunnel niet meer?</p></li>
+        <li><span class="ab-questions__num">04</span><p>Hebben blowen, alcohol of een andere verslaving invloed op je dagelijkse leven?</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="band band--sage" aria-labelledby="wie-titel">
+  <section class="band band--blush" aria-labelledby="wie-titel">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg>Wie je helpen</p>
-        <h2 id="wie-titel">Begeleiders die je <em>echt</em> begrijpen</h2>
+      <div class="ab-statement">
+        <p class="eyebrow">Wie je helpen</p>
+        <h2 id="wie-titel" class="ab-statement__text">Begeleiders die je <em>echt</em> begrijpen</h2>
+        <p class="lead">Een aantal van onze begeleiders heeft zelf in een soortgelijke situatie gezeten. Zij weten hoe het voelt.</p>
       </div>
-      <div class="info-cards">
-        <article class="info-card">
+      <div class="ab-features">
+        <article>
           <span class="dot"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-award"></use></svg></span>
           <h3>Ervaring met verslaving</h3>
           <p>We werken met zorgprofessionals die veel ervaring hebben met verslavingen. Zij hebben cliënten geholpen om van hun verslaving af te komen.</p>
         </article>
-        <article class="info-card">
+        <article>
           <span class="dot"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chat"></use></svg></span>
-          <h3>Ze weten hoe het voelt</h3>
-          <p>Ook hebben we begeleiders die zelf in een soortgelijke situatie hebben gezeten. Zij begrijpen je echt.</p>
+          <h3>In jouw tempo</h3>
+          <p>Samen kijken we wat je nodig hebt en wat je zelf wilt bereiken. We maken een plan dat bij je past.</p>
         </article>
-        <article class="info-card">
+        <article>
           <span class="dot"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-home-heart"></use></svg></span>
           <h3>In je eigen omgeving</h3>
           <p>Bij ambulante begeleiding komen we naar je toe, thuis of in je eigen omgeving. Zo werk je aan je doelen in je eigen leven.</p>
@@ -114,48 +120,42 @@
     </div>
   </section>
 
-  <section class="band" aria-labelledby="hulp-titel">
-    <div class="wrap">
-      <div class="service-block service-block--solo">
-        <div class="stack measure">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg>Onze begeleiding</p>
-          <h2 id="hulp-titel">Begeleiding die bij <em>jou</em> past</h2>
-          <p>Samen kijken we wat je nodig hebt en wat je zelf wilt bereiken. We maken een plan dat bij je past en gaan in jouw tempo aan de slag.</p>
-          <p>Heb je langere tijd begeleiding nodig? Dan blijven we naast je staan, ook voor de lange termijn.</p>
-        </div>
-        <div class="stack">
-          <p class="checks-title">Waar we je bij helpen</p>
-          <ul class="checks" role="list">
-            <li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span>Grip krijgen op blowen, alcohol of een andere verslaving</span></li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span>Omgaan met mentale struggles, zoals stress en somberheid</span></li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span>Structuur en ritme in je dag</span></li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span>Afspraken, plannen en je dagelijkse leven weer op de rit</span></li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span>Hulp bij een Wlz-aanvraag en langdurige begeleiding</span></li><li><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg><span>Hulp bij het vinden van een budgetbeheerder</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--blush" aria-label="Wlz-aanvraag en budgetbeheer">
-    <div class="wrap">
-      <div class="info-cards info-cards--2">
-        <article class="info-card info-card--big" id="wlz">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg>Wet langdurige zorg</p>
-          <h2>Langdurige begeleiding via de Wlz</h2>
-          <p>Heb je langdurig begeleiding nodig? Dan helpen we je bij het aanvragen van zorg vanuit de Wet langdurige zorg (Wlz). De aanvraag gaat via het CIZ. Wij ondersteunen je tijdens de hele aanvraag, zodat je er niet alleen voor staat.</p>
-          <p>Daarna kunnen we je langdurig blijven begeleiden.</p>
-        </article>
-        <article class="info-card info-card--big" id="budgetbeheer">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg>Financiën</p>
-          <h2>Ook financieel weer vooruit</h2>
-          <p>Geldzorgen maken alles zwaarder. Waar nodig helpen we je bij het zoeken naar een budgetbeheerder. Daar hebben we ervaring mee.</p>
-          <p>Zo houd je overzicht en boek je ook financieel weer vooruitgang.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--sage" aria-labelledby="start-titel">
+  <section class="band band--sage" aria-labelledby="hulp-titel">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg>Zo start je</p>
+        <p class="eyebrow">Onze begeleiding</p>
+        <h2 id="hulp-titel">Waar we je bij <em>helpen</em></h2>
+      </div>
+      <div class="ab-tiles">
+        <article class="ab-tile"><span class="dot"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-shield"></use></svg></span><div><h3>Grip op verslaving</h3><p>Blowen, alcohol of een andere verslaving: we helpen je om er weer grip op te krijgen.</p></div></article>
+        <article class="ab-tile"><span class="dot"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chat"></use></svg></span><div><h3>Mentale struggles</h3><p>Omgaan met stress, somberheid en alles wat je bezighoudt.</p></div></article>
+        <article class="ab-tile"><span class="dot"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-begeleiding"></use></svg></span><div><h3>Structuur in je dag</h3><p>Een vast ritme en overzicht, zodat je dag weer op gang komt.</p></div></article>
+        <article class="ab-tile"><span class="dot"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-check"></use></svg></span><div><h3>Je leven weer op de rit</h3><p>Afspraken, plannen en de dingen die geregeld moeten worden.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Wlz-aanvraag en budgetbeheer">
+    <div class="wrap ab-duo">
+      <article class="ab-duo__card ab-duo__card--green" id="wlz">
+        <span class="ab-badge">Wlz</span>
+        <h2>Langdurige begeleiding via de Wlz</h2>
+        <p>Heb je langdurig begeleiding nodig? Dan helpen we je bij het aanvragen van zorg vanuit de Wet langdurige zorg (Wlz). De aanvraag gaat via het CIZ. Wij ondersteunen je tijdens de hele aanvraag, zodat je er niet alleen voor staat.</p>
+        <p>Daarna kunnen we je langdurig blijven begeleiden.</p>
+      </article>
+      <article class="ab-duo__card" id="budgetbeheer">
+        <span class="ab-badge">€</span>
+        <h2>Ook financieel weer vooruit</h2>
+        <p>Geldzorgen maken alles zwaarder. Waar nodig helpen we je bij het zoeken naar een budgetbeheerder. Daar hebben we ervaring mee.</p>
+        <p>Zo houd je overzicht en boek je ook financieel weer vooruitgang.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band--blush" aria-labelledby="start-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Zo start je</p>
         <h2 id="start-titel">In 3 stappen naar <em>begeleiding</em></h2>
       </div>
       <ol class="steps" role="list">
@@ -187,7 +187,7 @@
   <section class="band" id="aanmelden" aria-labelledby="aanmelden-titel">
     <div class="wrap split split--top">
       <div class="stack measure">
-        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-roof"></use></svg>Aanmelden</p>
+        <p class="eyebrow">Aanmelden</p>
         <h2 id="aanmelden-titel">Meld je aan of stel je <em>vraag</em></h2>
         <p class="lead">Laat je naam en telefoonnummer achter. We nemen zo snel mogelijk contact met je op. Liever eerst even bellen? Dat kan natuurlijk ook.</p>
         <div class="contact-options">
@@ -275,6 +275,6 @@
   <a class="btn btn--soft" href="#aanmelden"><svg class="icon" aria-hidden="true"><use href="assets/img/icons.svg#i-chat"></use></svg>Contact</a>
 </nav>
 
-<script src="assets/js/site.js?v=20261216a"></script>
+<script src="assets/js/site.js?v=20261218a"></script>
 </body>
 </html>

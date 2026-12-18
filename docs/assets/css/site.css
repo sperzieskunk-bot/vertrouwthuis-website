@@ -501,33 +501,91 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--coral-ink); }
 @media (min-width: 680px) { .logos--2 li { flex: 0 1 300px; } }
 
 /* ======================================================================
-   Ambulante begeleiding (december 2026)
+   Kopjes: een kort lijntje in plaats van een dakje (rustiger)
    ====================================================================== */
-/* Staande foto in de hero: vierkant op mobiel, 4:5 op grotere schermen */
-.house--tall .house__img img { aspect-ratio: 1 / 1; object-position: center 30%; }
+.eyebrow::before { content: ""; flex: none; width: 22px; height: 2px; border-radius: 2px; background: var(--coral); }
+.band--green .eyebrow::before, .feature-card .eyebrow::before, .ab-hero .eyebrow::before { background: #ffb59c; }
+.value .dot { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--blush); color: var(--coral-ink); margin-bottom: 6px; }
+.value .dot .icon { width: 22px; height: 22px; margin: 0; color: inherit; }
+
+/* ======================================================================
+   Ambulante begeleiding: eigen, pakkender opmaak (december 2026)
+   ====================================================================== */
+/* Hero: donkergroen met de foto, zoals de banner */
+.ab-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--green); color: #dfe8e2; }
+.ab-hero__media { position: relative; height: clamp(260px, 72vw, 440px); }
+.ab-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
+.ab-hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(38, 59, 48, 0) 40%, var(--green) 100%); }
+.ab-hero__inner { position: relative; margin-top: -64px; padding-block: 0 56px; }
+.ab-hero__text { display: grid; gap: 20px; max-width: 600px; }
+.ab-hero .eyebrow { color: #ffb59c; }
+.ab-hero h1 { color: #fffaf5; font-size: clamp(2.45rem, 1.6rem + 3.6vw, 4.25rem); line-height: 1.05; letter-spacing: -.01em; }
+.ab-hero h1 em { font-style: italic; color: #ff9b78; }
+.ab-hero__sub { font: 500 clamp(1.3rem, 1.1rem + .9vw, 1.75rem)/1.3 var(--font-display); color: #f3e9df; }
+.swoosh { position: relative; white-space: nowrap; }
+.swoosh__line { position: absolute; left: -2%; bottom: -.38em; width: 104%; height: auto; overflow: visible; }
+.swoosh__line path { fill: none; stroke: var(--coral); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: roof-draw 1.1s .45s ease-out both; }
+.ab-hero__card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; max-width: 480px; padding: 16px 18px; border-radius: 18px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); }
+.ab-hero__card .dot { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(234, 79, 42, .2); color: #ffb59c; }
+.ab-hero__card .dot .icon { width: 22px; height: 22px; }
+.ab-hero__card-title { font: 600 1.15rem/1.3 var(--font-display); color: #fffaf5; margin-bottom: 4px; }
+.ab-hero__card p:not(.ab-hero__card-title) { font-size: var(--fs-small); line-height: 1.55; color: #cfdbd3; }
+.btn--outline-light { background: transparent; color: #fffaf5; border-color: rgba(255, 250, 245, .45); }
+.btn--outline-light:hover { background: rgba(255, 255, 255, .06); border-color: #fffaf5; color: #fffaf5; }
+@media (max-width: 479px) { .ab-hero .btn-row .btn { width: 100%; } }
 @media (min-width: 900px) {
-  .house--tall { width: 100%; max-width: 440px; justify-self: end; }
-  .house--tall .house__img img { aspect-ratio: 4 / 5; object-position: center; }
+  .ab-hero { display: grid; align-items: center; min-height: clamp(560px, 46vw, 680px); }
+  .ab-hero__media { position: absolute; inset: 0 0 0 auto; width: min(50%, 700px); height: auto; }
+  .ab-hero__media img { object-position: center 35%; }
+  .ab-hero__media::after { background: linear-gradient(90deg, var(--green) 0%, rgba(38, 59, 48, .55) 22%, rgba(38, 59, 48, 0) 55%), linear-gradient(0deg, rgba(38, 59, 48, .35), rgba(38, 59, 48, 0) 30%); }
+  .ab-hero__inner { margin-top: 0; padding-block: 88px; }
+  .ab-hero__text { max-width: min(560px, 52%); }
 }
 
-/* "Herken je dit?": de vragen als zachte kaarten */
-.q-cards { list-style: none; padding: 0; display: grid; gap: 14px; }
-@media (min-width: 680px) { .q-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
-.q-card { display: grid; gap: 14px; align-content: start; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--r); padding: 24px; box-shadow: var(--shadow-soft); }
-.q-card .icon { width: 40px; height: 16px; color: var(--coral); }
-.q-card p { font: 500 clamp(1.15rem, 1.05rem + .4vw, 1.35rem)/1.4 var(--font-display); color: var(--ink); text-wrap: pretty; }
-.q-answer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: clamp(28px, 4vw, 44px); }
-.q-answer .lead { color: var(--ink); max-width: 46ch; }
-@media (max-width: 479px) { .q-answer .btn { width: 100%; } }
+/* "Herken je dit?": grote vragen als genummerde lijst */
+.ab-recognize { display: grid; gap: clamp(28px, 5vw, 64px); }
+@media (min-width: 900px) {
+  .ab-recognize { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .ab-recognize__head { position: sticky; top: 112px; }
+}
+.ab-questions { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.ab-questions li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 12px; padding-block: clamp(18px, 2.4vw, 28px); border-bottom: 1px solid var(--line); }
+.ab-questions__num { font: italic 500 1.25rem/1.55 var(--font-display); color: var(--coral); }
+.ab-questions p { font: 500 clamp(1.2rem, 1.05rem + .7vw, 1.6rem)/1.35 var(--font-display); color: var(--ink); text-wrap: pretty; }
 
-/* Tekst + vinkjeslijst naast elkaar, zonder streep erboven */
-.service-block--solo { border-top: 0; padding-block: 0; }
-@media (min-width: 900px) { .service-block--solo { padding-block: 0; align-items: center; } }
+/* "Wie je helpen": grote uitspraak + drie punten */
+.ab-statement { display: grid; gap: 16px; }
+.ab-statement__text { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.1; max-width: 16ch; }
+.ab-statement .lead { color: var(--ink); max-width: 52ch; }
+.ab-features { display: grid; gap: 24px; margin-top: clamp(32px, 5vw, 56px); }
+@media (min-width: 760px) { .ab-features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+.ab-features article { display: grid; gap: 10px; align-content: start; padding-top: 22px; border-top: 2px solid var(--coral); }
+.ab-features .dot { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--coral-ink); }
+.ab-features .dot .icon { width: 22px; height: 22px; }
+.ab-features p { color: var(--muted); }
 
-/* Twee grote kaarten (Wlz en budgetbeheer) */
-@media (min-width: 900px) { .info-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.info-card--big { padding: clamp(24px, 4vw, 40px); gap: 14px; }
-.info-card--big h2 { font-size: clamp(1.5rem, 1.3rem + .9vw, 2rem); }
+/* "Waar we je bij helpen": tegels met een koraal icoon */
+.ab-tiles { display: grid; gap: 16px; }
+@media (min-width: 680px) { .ab-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+.ab-tile { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; padding: clamp(20px, 3vw, 30px); border-radius: var(--r); background: var(--card); border: 1px solid var(--line-soft); box-shadow: var(--shadow-soft); }
+.ab-tile .dot { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--coral-btn); color: var(--white); }
+.ab-tile .dot .icon { width: 26px; height: 26px; }
+.ab-tile h3 { margin-bottom: 6px; }
+.ab-tile p { color: var(--muted); }
+
+/* Wlz en budgetbeheer */
+.ab-duo { display: grid; gap: 20px; }
+@media (min-width: 900px) { .ab-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+.ab-duo__card { display: grid; gap: 14px; align-content: start; padding: clamp(26px, 4vw, 44px); border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line-soft); box-shadow: var(--shadow-soft); }
+.ab-duo__card h2 { font-size: clamp(1.5rem, 1.3rem + .9vw, 2rem); }
+.ab-duo__card p { color: var(--muted); }
+.ab-duo__card--green { background: var(--green); border-color: transparent; }
+.ab-duo__card--green h2 { color: #fffaf5; }
+.ab-duo__card--green p { color: #cfdbd3; }
+.ab-badge { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--coral-btn); color: var(--white); font: 700 1.3rem/1 var(--font-display); }
+.ab-duo__card--green .ab-badge { background: #ffb59c; color: var(--green); }
+
+@media (prefers-reduced-motion: reduce) { .swoosh__line path { animation: none; } }
 
 /* Direct hulp nodig */
 .urgent { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px 18px; border-radius: var(--r); background: var(--blush); font-size: var(--fs-small); line-height: 1.55; }

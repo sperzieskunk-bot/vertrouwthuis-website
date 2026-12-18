@@ -27,7 +27,7 @@ def icon(name, cls="icon"):
 
 
 def eyebrow(text):
-    return f'<p class="eyebrow">{icon("roof")}{text}</p>'
+    return f'<p class="eyebrow">{text}</p>'
 
 
 ROOF = ('<svg class="house__roof" viewBox="0 0 200 56" aria-hidden="true">'
@@ -65,7 +65,7 @@ def head(title, desc, path, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=20261216a">
+<link rel="stylesheet" href="assets/css/site.css?v=20261218a">
 {extra}</head>
 <body>
 """
@@ -152,7 +152,7 @@ def footer(message_href="contact.html#formulier"):
   <a class="btn btn--soft" href="{message_href}">{icon("chat")}Contact</a>
 </nav>
 
-<script src="assets/js/site.js?v=20261216a"></script>
+<script src="assets/js/site.js?v=20261218a"></script>
 </body>
 </html>
 """
@@ -543,9 +543,9 @@ OVER = head(
         <h2 id="waarden-titel">Drie woorden die ons werk bepalen</h2>
       </div>
       <div class="values">
-        <article class="value">{icon("roof")}<h3>Aandacht</h3><p>Wij hebben oog voor de mens achter de zorgvraag.</p></article>
-        <article class="value">{icon("roof")}<h3>Respect</h3><p>Wij sluiten aan bij uw wensen, gewoonten en achtergrond.</p></article>
-        <article class="value">{icon("roof")}<h3>Vertrouwen</h3><p>U en uw naasten moeten op ons kunnen bouwen.</p></article>
+        <article class="value"><span class="dot">{icon("begeleiding")}</span><h3>Aandacht</h3><p>Wij hebben oog voor de mens achter de zorgvraag.</p></article>
+        <article class="value"><span class="dot">{icon("chat")}</span><h3>Respect</h3><p>Wij sluiten aan bij uw wensen, gewoonten en achtergrond.</p></article>
+        <article class="value"><span class="dot">{icon("shield")}</span><h3>Vertrouwen</h3><p>U en uw naasten moeten op ons kunnen bouwen.</p></article>
       </div>
     </div>
   </section>
@@ -722,6 +722,7 @@ MIJN = head(
 
 # ================================================================ Ambulante begeleiding
 # Deze pagina spreekt de lezer aan met "je": ze is vooral bedoeld voor jongeren.
+# Eigen, pakkender opmaak (donkere hero met foto, grote typografie) en bewust geen dakjes.
 AB_QUESTIONS = [
     "Ben je de weg kwijt en weet je niet meer welke kant je op moet?",
     "Weet je niet meer hoe je je dagelijkse leven op gang krijgt?",
@@ -729,12 +730,10 @@ AB_QUESTIONS = [
     "Hebben blowen, alcohol of een andere verslaving invloed op je dagelijkse leven?",
 ]
 AB_HELP = [
-    "Grip krijgen op blowen, alcohol of een andere verslaving",
-    "Omgaan met mentale struggles, zoals stress en somberheid",
-    "Structuur en ritme in je dag",
-    "Afspraken, plannen en je dagelijkse leven weer op de rit",
-    "Hulp bij een Wlz-aanvraag en langdurige begeleiding",
-    "Hulp bij het vinden van een budgetbeheerder",
+    ("shield", "Grip op verslaving", "Blowen, alcohol of een andere verslaving: we helpen je om er weer grip op te krijgen."),
+    ("chat", "Mentale struggles", "Omgaan met stress, somberheid en alles wat je bezighoudt."),
+    ("begeleiding", "Structuur in je dag", "Een vast ritme en overzicht, zodat je dag weer op gang komt."),
+    ("check", "Je leven weer op de rit", "Afspraken, plannen en de dingen die geregeld moeten worden."),
 ]
 AB_STEPS = """<ol class="steps" role="list">
         <li class="step">
@@ -760,62 +759,71 @@ AB_STEPS = """<ol class="steps" role="list">
         </li>
       </ol>"""
 
+SWOOSH = ('<svg class="swoosh__line" viewBox="0 0 220 14" aria-hidden="true">'
+          '<path pathLength="1" d="M3 10c48-6 112-9 214-5"/></svg>')
+
 AMBULANT = head(
     "Ambulante begeleiding | VertrouwThuis",
     "Ambulante begeleiding bij verslaving, blowen, alcohol en mentale struggles. Met ervaren begeleiders, hulp bij een Wlz-aanvraag en bij het vinden van een budgetbeheerder.",
     "ambulante-begeleiding",
 ) + header("ambulante-begeleiding.html") + f"""
-  <section class="hero hero--page hero--warm">
-    <div class="wrap">
-      <div class="hero__grid">
-        <div class="hero__text">
-          {eyebrow("Ambulante begeleiding")}
-          <h1>Je hoeft het niet <em>alleen</em> te doen</h1>
-          <p class="lead">Er is altijd een weg vooruit. Of het nu gaat om verslaving, mentale struggles of het weer op de rit krijgen van je dagelijkse leven: samen kijken we wat je nodig hebt.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="#aanmelden">Meld je aan {icon("arrow")}</a>
-            <a class="btn btn--soft" href="tel:{TEL}">{icon("phone")}Bel {TEL_DISPLAY}</a>
+  <section class="ab-hero" aria-labelledby="ab-titel">
+    <div class="ab-hero__media">
+      <img src="assets/img/hero-ambulant.webp" width="580" height="720" alt="Een jonge vrouw zit somber aan tafel met een joint in haar hand en een fles bier naast zich" fetchpriority="high">
+    </div>
+    <div class="wrap ab-hero__inner">
+      <div class="ab-hero__text">
+        <p class="eyebrow">Ambulante begeleiding</p>
+        <h1 id="ab-titel">Je hoeft het niet <em>alleen</em> te doen.</h1>
+        <p class="ab-hero__sub">Er is altijd een <span class="swoosh">weg vooruit{SWOOSH}</span>.</p>
+        <div class="ab-hero__card">
+          <span class="dot">{icon("chat")}</span>
+          <div>
+            <p class="ab-hero__card-title">Samen kijken we wat je nodig hebt</p>
+            <p>Of het nu gaat om verslaving, mentale struggles of het weer op de rit krijgen van je dagelijkse leven.</p>
           </div>
         </div>
-        {house("hero-ambulant.webp", 580, 720, "Een jonge vrouw zit somber aan tafel met een joint in haar hand en een fles bier naast zich", "house--tall house--draw", eager=True)}
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#aanmelden">Meld je aan {icon("arrow")}</a>
+          <a class="btn btn--outline-light" href="tel:{TEL}">{icon("phone")}Bel {TEL_DISPLAY}</a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="band" aria-labelledby="herken-titel">
-    <div class="wrap">
-      <div class="section-head">
-        {eyebrow("Herken je dit?")}
+    <div class="wrap ab-recognize">
+      <div class="ab-recognize__head stack">
+        <p class="eyebrow">Herken je dit?</p>
         <h2 id="herken-titel">Soms zie je even <em>geen uitweg</em> meer</h2>
+        <p class="lead">Hulp vragen is lastig. Maar je hoeft het niet in je eentje op te lossen. Meld je aan voor ambulante begeleiding en we helpen je stap voor stap weer op weg.</p>
+        <p><a class="btn btn--primary" href="#aanmelden">Meld je aan {icon("arrow")}</a></p>
       </div>
-      <ul class="plain q-cards" role="list">
-{chr(10).join(f'        <li class="q-card">{icon("roof")}<p>{q}</p></li>' for q in AB_QUESTIONS)}
-      </ul>
-      <div class="q-answer">
-        <p class="lead">Meld je dan aan voor ambulante begeleiding. We helpen je stap voor stap weer op weg.</p>
-        <a class="btn btn--primary" href="#aanmelden">Meld je aan {icon("arrow")}</a>
-      </div>
+      <ol class="ab-questions" role="list">
+{chr(10).join(f'        <li><span class="ab-questions__num">0{i}</span><p>{q}</p></li>' for i, q in enumerate(AB_QUESTIONS, 1))}
+      </ol>
     </div>
   </section>
 
-  <section class="band band--sage" aria-labelledby="wie-titel">
+  <section class="band band--blush" aria-labelledby="wie-titel">
     <div class="wrap">
-      <div class="section-head">
-        {eyebrow("Wie je helpen")}
-        <h2 id="wie-titel">Begeleiders die je <em>echt</em> begrijpen</h2>
+      <div class="ab-statement">
+        <p class="eyebrow">Wie je helpen</p>
+        <h2 id="wie-titel" class="ab-statement__text">Begeleiders die je <em>echt</em> begrijpen</h2>
+        <p class="lead">Een aantal van onze begeleiders heeft zelf in een soortgelijke situatie gezeten. Zij weten hoe het voelt.</p>
       </div>
-      <div class="info-cards">
-        <article class="info-card">
+      <div class="ab-features">
+        <article>
           <span class="dot">{icon("award")}</span>
           <h3>Ervaring met verslaving</h3>
           <p>We werken met zorgprofessionals die veel ervaring hebben met verslavingen. Zij hebben cliënten geholpen om van hun verslaving af te komen.</p>
         </article>
-        <article class="info-card">
+        <article>
           <span class="dot">{icon("chat")}</span>
-          <h3>Ze weten hoe het voelt</h3>
-          <p>Ook hebben we begeleiders die zelf in een soortgelijke situatie hebben gezeten. Zij begrijpen je echt.</p>
+          <h3>In jouw tempo</h3>
+          <p>Samen kijken we wat je nodig hebt en wat je zelf wilt bereiken. We maken een plan dat bij je past.</p>
         </article>
-        <article class="info-card">
+        <article>
           <span class="dot">{icon("home-heart")}</span>
           <h3>In je eigen omgeving</h3>
           <p>Bij ambulante begeleiding komen we naar je toe, thuis of in je eigen omgeving. Zo werk je aan je doelen in je eigen leven.</p>
@@ -824,48 +832,39 @@ AMBULANT = head(
     </div>
   </section>
 
-  <section class="band" aria-labelledby="hulp-titel">
-    <div class="wrap">
-      <div class="service-block service-block--solo">
-        <div class="stack measure">
-          {eyebrow("Onze begeleiding")}
-          <h2 id="hulp-titel">Begeleiding die bij <em>jou</em> past</h2>
-          <p>Samen kijken we wat je nodig hebt en wat je zelf wilt bereiken. We maken een plan dat bij je past en gaan in jouw tempo aan de slag.</p>
-          <p>Heb je langere tijd begeleiding nodig? Dan blijven we naast je staan, ook voor de lange termijn.</p>
-        </div>
-        <div class="stack">
-          <p class="checks-title">Waar we je bij helpen</p>
-          <ul class="checks" role="list">
-            {"".join(f"<li>{icon('check')}<span>{item}</span></li>" for item in AB_HELP)}
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--blush" aria-label="Wlz-aanvraag en budgetbeheer">
-    <div class="wrap">
-      <div class="info-cards info-cards--2">
-        <article class="info-card info-card--big" id="wlz">
-          {eyebrow("Wet langdurige zorg")}
-          <h2>Langdurige begeleiding via de Wlz</h2>
-          <p>Heb je langdurig begeleiding nodig? Dan helpen we je bij het aanvragen van zorg vanuit de Wet langdurige zorg (Wlz). De aanvraag gaat via het CIZ. Wij ondersteunen je tijdens de hele aanvraag, zodat je er niet alleen voor staat.</p>
-          <p>Daarna kunnen we je langdurig blijven begeleiden.</p>
-        </article>
-        <article class="info-card info-card--big" id="budgetbeheer">
-          {eyebrow("Financiën")}
-          <h2>Ook financieel weer vooruit</h2>
-          <p>Geldzorgen maken alles zwaarder. Waar nodig helpen we je bij het zoeken naar een budgetbeheerder. Daar hebben we ervaring mee.</p>
-          <p>Zo houd je overzicht en boek je ook financieel weer vooruitgang.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--sage" aria-labelledby="start-titel">
+  <section class="band band--sage" aria-labelledby="hulp-titel">
     <div class="wrap">
       <div class="section-head">
-        {eyebrow("Zo start je")}
+        <p class="eyebrow">Onze begeleiding</p>
+        <h2 id="hulp-titel">Waar we je bij <em>helpen</em></h2>
+      </div>
+      <div class="ab-tiles">
+{chr(10).join(f'''        <article class="ab-tile"><span class="dot">{icon(ic)}</span><div><h3>{t}</h3><p>{d}</p></div></article>''' for ic, t, d in AB_HELP)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Wlz-aanvraag en budgetbeheer">
+    <div class="wrap ab-duo">
+      <article class="ab-duo__card ab-duo__card--green" id="wlz">
+        <span class="ab-badge">Wlz</span>
+        <h2>Langdurige begeleiding via de Wlz</h2>
+        <p>Heb je langdurig begeleiding nodig? Dan helpen we je bij het aanvragen van zorg vanuit de Wet langdurige zorg (Wlz). De aanvraag gaat via het CIZ. Wij ondersteunen je tijdens de hele aanvraag, zodat je er niet alleen voor staat.</p>
+        <p>Daarna kunnen we je langdurig blijven begeleiden.</p>
+      </article>
+      <article class="ab-duo__card" id="budgetbeheer">
+        <span class="ab-badge">€</span>
+        <h2>Ook financieel weer vooruit</h2>
+        <p>Geldzorgen maken alles zwaarder. Waar nodig helpen we je bij het zoeken naar een budgetbeheerder. Daar hebben we ervaring mee.</p>
+        <p>Zo houd je overzicht en boek je ook financieel weer vooruitgang.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band--blush" aria-labelledby="start-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Zo start je</p>
         <h2 id="start-titel">In 3 stappen naar <em>begeleiding</em></h2>
       </div>
       {AB_STEPS}
@@ -875,7 +874,7 @@ AMBULANT = head(
   <section class="band" id="aanmelden" aria-labelledby="aanmelden-titel">
     <div class="wrap split split--top">
       <div class="stack measure">
-        {eyebrow("Aanmelden")}
+        <p class="eyebrow">Aanmelden</p>
         <h2 id="aanmelden-titel">Meld je aan of stel je <em>vraag</em></h2>
         <p class="lead">Laat je naam en telefoonnummer achter. We nemen zo snel mogelijk contact met je op. Liever eerst even bellen? Dat kan natuurlijk ook.</p>
         {contact_options(route=False)}
