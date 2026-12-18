@@ -549,8 +549,7 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--coral-ink); }
   .ab-recognize__head { position: sticky; top: 112px; }
 }
 .ab-questions { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-.ab-questions li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 12px; padding-block: clamp(18px, 2.4vw, 28px); border-bottom: 1px solid var(--line); }
-.ab-questions__num { font: italic 500 1.25rem/1.55 var(--font-display); color: var(--coral); }
+.ab-questions li { padding-block: clamp(18px, 2.4vw, 28px); border-bottom: 1px solid var(--line); }
 .ab-questions p { font: 500 clamp(1.2rem, 1.05rem + .7vw, 1.6rem)/1.35 var(--font-display); color: var(--ink); text-wrap: pretty; }
 
 /* "Wie je helpen": grote uitspraak + drie punten */

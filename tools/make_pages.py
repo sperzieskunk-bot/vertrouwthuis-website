@@ -800,7 +800,7 @@ AMBULANT = head(
         <p><a class="btn btn--primary" href="#aanmelden">Meld je aan {icon("arrow")}</a></p>
       </div>
       <ol class="ab-questions" role="list">
-{chr(10).join(f'        <li><span class="ab-questions__num">0{i}</span><p>{q}</p></li>' for i, q in enumerate(AB_QUESTIONS, 1))}
+{chr(10).join(f'        <li><p>{q}</p></li>' for q in AB_QUESTIONS)}
       </ol>
     </div>
   </section>
